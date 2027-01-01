@@ -1,16 +1,33 @@
+<a href=".github/readme/model.stl">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset=".github/readme/hero-still.webp">
+    <img src=".github/readme/hero.webp" width="100%" alt="A board game in 3D: two dice tumble, then a red piece hops seven spaces past houses, flags and tanks">
+  </picture>
+</a>
+
+<p align="center"><sub>Click the scene to open it as a 3D model you can turn and zoom.</sub></p>
+
 # Tactical Empire
 
 A multiplayer browser board game: property, territory control, economy,
 auctions, trading, army, scouting, alliances and war, for 2–8 friends in one
 room.
 
+**[Play it](https://tactical-empire.vercel.app)**
+
+| 40 spaces | 22 cities | 8 territories | 2–8 players |
+|:---:|:---:|:---:|:---:|
+| Roll, move, land | Buy, build, charge rent | Complete one and hold it | Friends in one room |
+
 The game is defined by `GAME_RULES.md` and `GAME_CONFIG.json`. Nothing in the
 code redefines a rule or a number; where those documents left a detail open, the
 choice is recorded in [docs/DECISIONS.md](docs/DECISIONS.md).
 
----
+## Open it up
 
-## Running it
+<details>
+<summary><b>Run it</b></summary>
+<br>
 
 ```bash
 npm install
@@ -39,9 +56,11 @@ Everything at once — typecheck, lint, tests, production build:
 npm run verify
 ```
 
----
+</details>
 
-## How it is put together
+<details>
+<summary><b>How it is put together</b></summary>
+<br>
 
 ```
 packages/config        validated, typed loader over GAME_CONFIG.json
@@ -103,9 +122,11 @@ one.
 The board is generated from `GAME_CONFIG.json`. There is no per-space JSX
 anywhere, and city names are never rotated.
 
----
+</details>
 
-## Tests
+<details>
+<summary><b>Tests</b></summary>
+<br>
 
 ```bash
 npm test
@@ -129,9 +150,11 @@ Security cases assert that `SET_MONEY`, `SET_POSITION`, `SET_DICE`, `SET_OWNER`,
 unknown commands, and that extra fields smuggled onto `ROLL_DICE` are stripped
 before the engine sees them.
 
----
+</details>
 
-## Configuration
+<details>
+<summary><b>Configuration</b></summary>
+<br>
 
 `GAME_CONFIG.json` is the only place gameplay numbers live. It is schema-checked
 at startup, and a set of structural assertions runs before any room exists: 40
@@ -144,9 +167,11 @@ Host settings chosen in the lobby are clamped to the ranges in
 `host_settings` and freeze when the game starts. The host cannot set money, move
 players, choose dice, change ownership or force a result.
 
----
+</details>
 
-## Documents
+<details>
+<summary><b>Documents</b></summary>
+<br>
 
 | File | What it governs |
 | --- | --- |
@@ -159,3 +184,5 @@ players, choose dice, change ownership or force a result.
 | `docs/EVENT_SPEC.md` | event model and ordering |
 | `docs/TEST_PLAN.md` | what must be verified |
 | `docs/DECISIONS.md` | choices made where the above left a gap |
+
+</details>
